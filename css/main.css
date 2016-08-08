@@ -70,12 +70,11 @@ header {
     font-size: 75%;
 }
 
-h1 {
+h1, h2 {
     margin-bottom: 0.3em;
 }
 
 h2 {
-    margin-bottom: 0.2em;
     margin-top: 1.2em;
 }
 
@@ -111,6 +110,10 @@ section h2 {
     body {
         max-width: 480px;
         margin: 0 auto;
+    }
+
+    .main {
+        margin-top: 3em;
     }
 }
 
