@@ -1,0 +1,46 @@
+- title: VK
+  url: https://vk.com/kirelagin
+  icon: vk
+  important: true
+
+- title: Facebook
+  url: https://facebook.com/kirelagin
+  icon: facebook
+
+- title: Twitter
+  url: https://twitter.com/kirelagin
+  icon: twitter
+  important: true
+
+- title: Google+
+  url: https://plus.google.com/+KirillElagin
+  icon: google-plus
+
+- title: Diaspora
+  url: https://joindiaspora.com/u/kirelagin
+  icon: asterisk
+
+- title: GitHub
+  url: https://github.com/kirelagin
+  icon: github
+  important: true
+
+- title: GitLab
+  url: https://github.com/kirelagin
+  icon: gitlab
+
+- title: Gitorious
+  url: https://gitorious.org/~kirelagin
+  icon: git
+
+- title: LinkedIn
+  url: https://linkedin.com/in/kirelagin
+  icon: linkedin
+  important: true
+
+- title: Steam
+  url: https://steamcommunity.com/id/kirrun
+  icon: steam
+
+- title: Coursera
+  url: https://www.coursera.org/user/i/0b8e73b5b23a129d0f2a08687d86351e
