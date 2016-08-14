@@ -26,12 +26,8 @@
   important: true
 
 - title: GitLab
-  url: https://github.com/kirelagin
+  url: https://gitlab.com/kirelagin
   icon: gitlab
-
-- title: Gitorious
-  url: https://gitorious.org/~kirelagin
-  icon: git
 
 - title: LinkedIn
   url: https://linkedin.com/in/kirelagin
