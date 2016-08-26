@@ -38,6 +38,10 @@
   icon: linkedin
   important: true
 
+- title: Wikipedia
+  url: https://en.wikipedia.org/wiki/User:Kirelagin
+  icon: wikipedia-w
+
 - title: Steam
   url: https://steamcommunity.com/id/kirrun
   icon: steam
