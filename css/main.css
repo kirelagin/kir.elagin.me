@@ -71,7 +71,7 @@ header {
 }
 
 h1, h2 {
-    margin-bottom: 0.3em;
+    margin-bottom: 0.4em;
 }
 
 h2 {
@@ -113,6 +113,9 @@ section h2 {
     }
 
     .main {
+        margin-top: 2em;
+    }
+    .main.page-index {
         margin-top: 3em;
     }
 }
