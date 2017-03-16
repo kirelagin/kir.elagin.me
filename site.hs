@@ -16,6 +16,7 @@ import System.FilePath.Posix ( splitFileName, dropExtension
 
 conf :: Configuration
 conf = defaultConfiguration { destinationDirectory = ".site"
+                            , deployCommand = "firebase deploy"
                             , storeDirectory = ".cache"
                             , tmpDirectory = ".cache/tmp"
                             }
