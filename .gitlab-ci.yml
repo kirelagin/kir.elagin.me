@@ -11,7 +11,7 @@ pages:
     - stack build
   script:
     - stack exec site build
-    - mv .site public
+    - mv _site public
   artifacts:
     paths:
       - public
