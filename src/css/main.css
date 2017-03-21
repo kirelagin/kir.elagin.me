@@ -55,7 +55,11 @@ textarea {
 
 body {
     font: 16px/26px Helvetica, Helvetica Neue, Arial;
-    padding: 0px 10px;
+    padding: 0px 0px;
+}
+
+.container {
+    margin: 0 10px;
 }
 
 a {
@@ -107,8 +111,8 @@ section h2 {
 
 
 @media only screen and (min-width: 480px) {
-    body {
-        max-width: 480px;
+    .container {
+        max-width: 460px;  /* media.min-width - 2 * .container.padding */
         margin: 0 auto;
     }
 
