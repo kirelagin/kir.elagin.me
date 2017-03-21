@@ -46,6 +46,10 @@
   url: https://steamcommunity.com/id/kirrun
   icon: steam
 
+- title: Twitch
+  url: https://www.twitch.tv/kirelagin
+  icon: twitch
+
 - title: Coursera
   url: https://www.coursera.org/user/i/0b8e73b5b23a129d0f2a08687d86351e
   icon: graduation-cap
@@ -54,10 +58,10 @@
   url: https://www.duolingo.com/kirelagin
   icon: language
 
+- title: Airbnb
+  url: https://www.airbnb.com/users/show/15218005
+  icon: bed
+
 - title: CouchSurfing
   url: https://www.couchsurfing.com/people/kirelagin
   icon: home
-
-- title: Twitch
-  url: https://www.twitch.tv/kirelagin/profile
-  icon: twitch
