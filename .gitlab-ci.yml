@@ -1,6 +1,7 @@
 image: haskell:7.10.3
 
-pages:
+build:
+  stage: build
   cache:
     paths:
       - .cache
@@ -11,6 +12,15 @@ pages:
     - stack build
   script:
     - stack exec site build
+  artifacts:
+    paths:
+      - _site
+  only:
+    - master
+
+pages:
+  stage: deploy
+  script:
     - mv _site public
   artifacts:
     paths:
