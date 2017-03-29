@@ -15,7 +15,7 @@ import System.FilePath.Posix ( splitFileName, dropExtension
                              )
 
 conf :: Configuration
-conf = defaultConfiguration { providerDirectory = "src"
+conf = defaultConfiguration { providerDirectory = "pages"
                             , destinationDirectory = "_site"
                             , deployCommand = "firebase deploy"
                             , storeDirectory = ".cache"
