@@ -115,12 +115,12 @@ div#positions ul {
     line-height: 1.3;
 }
 
-section {
-    padding-left: 10px;
+section > * {
+    margin-left: 1em;
 }
 
-section h2 {
-    margin-left: -10px;
+section > h1, section > h2 {
+    margin-left: 0;
 }
 
 
