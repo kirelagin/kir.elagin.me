@@ -1,14 +1,12 @@
 {-# LANGUAGE DeriveGeneric, OverloadedStrings #-}
 
 import Control.Applicative (empty)
-import qualified Data.Aeson
 import Data.Aeson.Types
 import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
 import Data.Monoid ((<>))
 import Data.String (fromString)
 import qualified Data.Yaml as Yaml
-import GHC.Generics (Generic)
 import Hakyll
 import System.FilePath.Posix ( splitFileName, dropExtension
                              , (</>)
