@@ -7,7 +7,7 @@ Teaching
 =========
 
 \$for(courses)\$<section id="$id$">
-<h2>\$title\$</h2>
+<h2>\$title\$\$if(subtitle)\$ <small>\$subtitle\$</small>\$endif\$</h2>
 
 <ol>
 \$for(lectures)\$
