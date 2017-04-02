@@ -6,8 +6,8 @@ title: Educational activities
 Teaching
 =========
 
-\$for(courses)\$<section>
-<h2 id="$id$">\$title\$</h2>
+\$for(courses)\$<section id="$id$">
+<h2>\$title\$</h2>
 
 <ol>
 \$for(lectures)\$
