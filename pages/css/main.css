@@ -90,6 +90,12 @@ h2 small {
     line-height: 1;
 }
 
+pre.sourceCode {
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: visible;
+}
+
 
 .container {
     margin-left: 10px;
