@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveGeneric, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 import Control.Applicative (empty)
 import Data.Aeson.Types
@@ -8,9 +8,9 @@ import Data.Monoid ((<>))
 import Data.String (fromString)
 import qualified Data.Yaml as Yaml
 import Hakyll
-import System.FilePath.Posix ( splitFileName, dropExtension
-                             , (</>)
-                             )
+
+import qualified Edu
+import Util
 
 conf :: Configuration
 conf = defaultConfiguration { providerDirectory = "pages"
@@ -53,13 +53,12 @@ main = hakyllWith conf $ do
         compile $ loadBody (setVersion (Just "all") "profiles.yaml")
               >>= makeItem
               >>= loadAndApplyTemplate "templates/profiles.html" defaultContext
-              >>= loadAndApplyTemplate "templates/page.html" defaultContext
-              >>= loadAndApplyTemplate "templates/default.html"
-                    (constField "title" "Other profiles" <> defaultContext)
-              >>= relativizeUrls
+              >>= pageCompiler (pageTitle "Other profiles" <> pageBackHome)
+
+    Edu.rules
 
     {- Boring -}
-    match "templates/*" $ compile templateCompiler
+    match "templates/**" $ compile templateCompiler
 
 
 --------------------------------------------------------------------------------
@@ -94,11 +93,3 @@ profilesContext = listFieldWith "profiles" profileContext f <> missingField
       , field "url" (return . url . itemBody)
       , field "icon" (maybe empty return . icon . itemBody)
       ] <> missingField
-
---------------------------------------------------------------------------------
-
-noExt :: Routes
-noExt = customRoute $ fixPath . toFilePath
-  where fixPath p = let (dir, file) = splitFileName p
-                        name = dropExtension file
-                    in dir </> name </> "index.html"

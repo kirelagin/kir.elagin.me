@@ -1,0 +1,6 @@
+---
+title: Types
+---
+
+
+Hello world

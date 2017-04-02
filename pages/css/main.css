@@ -55,6 +55,10 @@ textarea {
     padding: 0.2em 0;
 }
 
+ul, ol {
+    padding-left: 1.3em;
+    margin: 0;
+}
 
 /* */
 
@@ -86,12 +90,6 @@ h2 small {
     line-height: 1;
 }
 
-ul {
-    list-style-type: none;
-    padding-left: 0px;
-    margin: 0;
-}
-
 
 .container {
     margin-left: 10px;
@@ -106,7 +104,11 @@ header {
     font-size: 75%;
 }
 
-ul > li > i.fa-fw {
+main.page-index ul {
+    list-style-type: none;
+}
+
+main.page-index ul > li > i.fa-fw {
     margin-right: 0.3em;
 }
 
