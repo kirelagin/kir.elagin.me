@@ -73,7 +73,11 @@ a {
 }
 
 
-h1, h2 {
+h1 {
+    margin-bottom: 0.8em;
+}
+
+h2 {
     margin-bottom: 0.4em;
 }
 
@@ -110,15 +114,21 @@ header {
     font-size: 75%;
 }
 
-main.page-index ul {
-    list-style-type: none;
+main.page-index h1 {
+    margin-bottom: 0.3em;
 }
 
-main.page-index ul > li > i.fa-fw {
+ul.fa-bullets {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+ul.fa-bullets > li > i.fa-fw {
     margin-right: 0.3em;
 }
 
 div#positions ul {
+    list-style-type: none;
     font-size: 80%;
     line-height: 1.3;
 }
