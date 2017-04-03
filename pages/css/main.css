@@ -108,11 +108,8 @@ h1 {
 
 h2 {
     margin-bottom: 0.4em;
-}
-
-
-h2 {
     margin-top: 1.2em;
+    font-weight: normal;
 }
 
 h2 small {
