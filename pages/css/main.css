@@ -148,8 +148,8 @@ ul.fa-bullets {
     padding-left: 0;
 }
 
-ul.fa-bullets > li > i.fa-fw {
-    margin-right: 0.3em;
+ul.fa-bullets > li i.fa-fw {
+    margin-right: 0.1em;
 }
 
 ul.fa-bullets a:after {
