@@ -68,36 +68,31 @@ body {
     font: 16px/1.3em Helvetica, Helvetica Neue, Arial;
 }
 
-
 a {
     color: inherit;
+}
+
+main a {
     text-decoration: none;
     transition-property: background;
     transition-duration: 0.2s;
 }
-
-a:after {
-    content: "\FEFF→";
-    color: blue;
+main a:hover {
+    background-color: #eee;
+}
+main a:after {
+    content: "\FEFF\F0C1";
+    font-family: "FontAwesome";
     vertical-align: super;
     font-size: 0.55em;
     position: relative;
-    left: 0.1em;
-    top: -0.2em;
-    margin-left: -0.1em;
+    left: -0.1em;
+    top: -0.3em;
 }
-nav a:after {
-    content: "";
+main:hover a:after {
+    color: blue;
 }
-
-a:hover {
-    background-color: #eee;
-}
-nav a:hover {
-    background-color: inherit;
-}
-
-a:hover:after {
+main a:hover:after {
     color: inherit;
 }
 
