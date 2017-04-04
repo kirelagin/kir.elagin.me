@@ -97,6 +97,10 @@ main a:hover:after {
 }
 
 
+h1, h2, h3 {
+    letter-spacing: 0.05em;
+}
+
 h1 {
     margin-bottom: 0.8em;
 }
