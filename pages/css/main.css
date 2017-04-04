@@ -193,6 +193,21 @@ section > h1, section > h2 {
 
 }
 
+footer#source {
+    color:#ddd;
+    font-size: 10px;
+    margin-top: 4em;
+    text-align: right;
+}
+
+footer#source > hr {
+    border-color: #eee;
+    margin-bottom: 0;
+}
+
+footer#source > a {
+    text-decoration: none;
+}
 
 
 /* ==========================================================================
