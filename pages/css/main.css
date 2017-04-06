@@ -65,7 +65,7 @@ ul, ol {
 
 
 body {
-    font: 16px/1.3em Helvetica, Helvetica Neue, Arial;
+    font: 16px/1.3em 'PT Serif' serif;
 }
 
 a {
@@ -98,25 +98,31 @@ main a:hover:after {
 
 
 h1, h2, h3 {
-    letter-spacing: 0.05em;
+    font-family: 'Share';
+    font-weight: normal;
+    letter-spacing: -0.04em;
 }
 
 h1 {
+    font-size: 2.6em;
     margin-bottom: 0.8em;
 }
 
 h2 {
+    font-size: 1.7em;
+    font-weight: normal;
     margin-bottom: 0.4em;
     margin-top: 1.2em;
-    font-weight: normal;
 }
 
 h2 small {
     color: #666;
-    font-size: 50%;
-    font-weight: normal;
-    margin-left: -4px;
+    font-family: 'Open Sans';
+    font-size: 45%;
+    font-weight: 300;
     line-height: 1;
+    letter-spacing: 0;
+    margin-left: -0.1em;
 }
 
 pre.sourceCode {
