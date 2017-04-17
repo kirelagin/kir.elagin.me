@@ -1,5 +1,9 @@
 ---
-title: Pure Type Systems
+title: Pure type systems
 ---
 
-TBD
+
+* Sorts
+* Pure type systems
+* Lambda cube
+* Calculus of constructions
