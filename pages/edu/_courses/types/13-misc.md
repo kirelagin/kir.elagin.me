@@ -13,8 +13,8 @@ Zippers
 Intersection types
 -------------------
 
-Substructural types systems
-----------------------------
+Substructural type systems
+---------------------------
 
 * Structural rules
 * Linear, affine, relative types
