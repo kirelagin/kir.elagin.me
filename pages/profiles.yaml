@@ -38,6 +38,10 @@
   icon: linkedin
   important: true
 
+- title: HackerRank
+  url: https://www.hackerrank.com/kirelagin
+  icon: keyboard-o
+
 - title: Wikipedia
   url: https://en.wikipedia.org/wiki/User:Kirelagin
   icon: wikipedia-w
