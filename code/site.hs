@@ -33,6 +33,10 @@ main = hakyllWith conf $ do
       route   idRoute
       compile copyFileCompiler
 
+    match (fromList ["cv.pdf"]) $ do
+      route   idRoute
+      compile copyFileCompiler
+
     match "index.html" $ do
         route idRoute
         compile $ do
