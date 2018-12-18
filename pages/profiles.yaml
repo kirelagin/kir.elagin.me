@@ -1,11 +1,11 @@
-- title: VK
-  url: https://vk.com/kirelagin
-  icon: vk
-  important: true
-
 - title: Facebook
   url: https://facebook.com/kirelagin
   icon: facebook
+  important: true
+
+- title: VK
+  url: https://vk.com/kirelagin
+  icon: vk
 
 - title: Twitter
   url: https://twitter.com/kirelagin
