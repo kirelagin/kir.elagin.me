@@ -1,0 +1,129 @@
+* Basic syntax
+
+** Why Haskell?
+   - Very “mathematical”, declarative
+   - Very high-level
+   - => smart optimisations for free
+   - Type-guided refactorings
+   - Type inference
+   - Easy prototyping
+   - Lazy
+   - Details later in the process
+
+** Expressions and function definitions
+*** Setup
+    - ~ghci~
+    - ~:set -XMonomorphismRestriction~
+*** Calculator
+    - ~4 + 5~
+    - ~25 / 8~
+    - ~25 > 8~
+    - ~2 * 2 == 5~
+    - ~2 * 2 == 5 || 1 > 0~
+    - ~[1, 2, 3, 4]~
+*** Defining functions
+    - ~f = \x -> x + 1~
+    - Function call via juxtaposition:
+      + ~f 5~
+    - ~hypo = \x y -> sqrt (x * x + y * y)~ \\
+      ~.                  ^ note the space~
+      + ~hypo 3 4~
+
+** Types
+*** Simple
+    - ~x = True~
+      + ~:t x~
+    - Capital letter vs. small letter
+    - ~x = "hello"~
+      + ~:t x~ (=[Char]=!)
+    - ~:i String~
+    - ~x = 15~ (Monomorphism restriction!)
+      + ~:t x~
+    - ~x = True ⸬ Bool~
+    - ~x = True ⸬ String~
+    - ~:i Int<Tab>~: =Int= vs. =Integer= vs. =Integral=
+      + =Integral=: forget it
+      + =Int=: 32/64 bits
+      + =Integer=: bignum
+    - ~:t 'a'~
+    - ~:t not~
+    - ~:t hypo~
+*** Polymorphism
+    - ~:t fst~
+    - ~:t snd~
+    - ~:t id~
+
+** Binary operators
+*** Prefix syntax
+    - ~(+) 4 5~
+    - ~(+) ((*) 2 2) ((-) 6 1)~
+      + ~(+) (2 * 2) (6 - 1)~
+      + ~(2 * 2) + (6 - 1)~
+*** Defining binary operators
+    - ~(//) = div~
+    - ~(//) = \x y -> div x y~
+    - ~10 ^ 2 // 5~ (= 1)
+    - ~(//) = div; infixl 7 //~
+    - ~:i (//)~
+    - ~10 ^ 2 // 5~ (= 20)
+    - ~(^+^) = hypo~
+    - ~:t (^+^)~
+
+** Higher-order functions
+*** Currying
+    - ~:t hypo~
+    - ~hypo 3 4~
+      + A function that waits for the second arg
+      + ~(hypo 3) 4~
+    - ~foo = hypo 3~
+      + ~:t foo~
+    - Arrows associate to the right
+      + ~x = hypo ⸬ Double -> (Double -> Double)~
+    - Operator sections
+      + ~twoPow = (2 ^)~
+      + ~div2 = (/ 2)~
+*** Simple examples
+    - =applyTwice ⸬ (a -> a) -> a -> a=
+    - =iterate=
+    - =map=
+    - =filter=
+*** Function composition
+    - =(.)=
+    - Right-to-left, as in maths
+    - =($)=
+
+** Lists
+   - =[]=
+   - =[1 .. 5]=
+   - =(:)=
+   - =(++)=
+   - =length=
+   - =replicate=
+   - =reverse=
+   - =take= =drop=
+   - =words= =unwords= (=[Char]=)
+   - =sort=
+
+** Files and imports
+   - Saving code to a file
+   - Imports, qualified imports
+   - ~:load~
+   - =runhaskell=
+
+** Lazy definitions (magic tricks)
+   - ~ones = 1 : ones~
+   - ~nats = iterate (+1) 0~
+   - ~nats = 0 : map (+1) nats~
+   - ~fibs = 0 : 1 : zipWith (+) fibs (drop 1 fibs)~
+
+** Syntax for function definitions
+   #+BEGIN_SRC haskell
+   add :: Int -> Int -> Int
+   add = \x y -> x + y
+
+   add' :: Int -> Int -> Int
+   add' x = \y -> x + y
+
+   add'' :: Int -> Int -> Int
+   add'' x y = x + y
+   #+END_SRC
