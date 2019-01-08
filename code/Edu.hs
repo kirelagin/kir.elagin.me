@@ -22,6 +22,10 @@ rules = do
 
     match "edu/_courses/*/*-*.md" lectureRules
 
+    match ("edu/_courses/*/*" .&&. complement "edu/_courses/*/*.md") $ do
+      route $ gsubRoute "_courses/" (const "")
+      compile copyFileCompiler
+
     match "edu/index.md" $ do
       route (setExtension "html")
       compile $ pandocCompiler
