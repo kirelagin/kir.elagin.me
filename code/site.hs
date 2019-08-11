@@ -8,6 +8,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 import Control.Applicative (empty)
+import Control.Monad.Except (throwError)
 import Data.Aeson.Types
 import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
@@ -87,10 +88,13 @@ instance FromJSON Profile where
   parseJSON invalid    = typeMismatch "Profile" invalid
 
 profilesCompiler :: Compiler (Item [Profile])
-profilesCompiler = getResourceBody >>= withItemBody (return . fromyaml . fromString)
+profilesCompiler = getResourceBody >>= withItemBody (fromyaml . fromString)
   where
-    fromyaml :: ByteString -> [Profile]
-    fromyaml = either error id . Yaml.decodeEither
+    fromyaml :: ByteString -> Compiler [Profile]
+    fromyaml bs =
+      case Yaml.decodeEither' bs of
+        Right profiles -> pure profiles
+        Left parseExc -> throwError [Yaml.prettyPrintParseException parseExc]
 
 profilesContext :: Context [Profile]
 profilesContext = listFieldWith "profiles" profileContext f <> missingField
