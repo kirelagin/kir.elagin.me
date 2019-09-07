@@ -1,29 +1,32 @@
 image: haskell:8.6.5
 
+variables:
+  STACK_ROOT: "$CI_PROJECT_DIR/.stack-root"
+
 build:
   stage: build
-  cache:
-    paths:
-      - .cache
-      - .stack
+  only:
+    - master
   before_script:
-    - export STACK_ROOT=`pwd`/.stack
+    - stack config set system-ghc --global true
+    - stack config set install-ghc --global false
     - stack install --only-dependencies
-    - stack build
   script:
-    - stack exec site build
+    - stack build --exec 'site build'
   artifacts:
     paths:
       - _site
-  only:
-    - master
+  cache:
+    paths:
+      - .stack-root
+      - .stack-work
 
 pages:
   stage: deploy
+  only:
+    - master
   script:
     - mv _site public
   artifacts:
     paths:
       - public
-  only:
-    - master
