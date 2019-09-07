@@ -1,0 +1,53 @@
+name: kir-elagin-me
+version: 0.3.0.0
+author: Kirill Elagin <https://kir.elagin.me/>
+
+default-extensions:
+  - ApplicativeDo
+  - BangPatterns
+  - DeriveGeneric
+  - FlexibleContexts
+  - FlexibleInstances
+  - GeneralizedNewtypeDeriving
+  - LambdaCase
+  - MultiParamTypeClasses
+  - NamedFieldPuns
+  - OverloadedStrings
+  - RankNTypes
+  - ScopedTypeVariables
+  - StandaloneDeriving
+  - TemplateHaskell
+  - TupleSections
+  - TypeApplications
+
+ghc-options:
+  - -Wall
+  - -Wcompat
+  - -Wincomplete-uni-patterns
+  - -Wincomplete-record-updates
+  - -Wpartial-fields
+  - -Wmissing-home-modules
+  - -Widentities
+  - -Wredundant-constraints
+  - -Wcpp-undef
+#  - -Wmissing-export-lists
+#  - -Wmonomorphism-restriction
+
+executables:
+  site:
+    source-dirs: code
+    main: site.hs
+
+    other-modules:
+      - Edu
+      - Util
+
+    dependencies:
+      - base
+
+      - aeson
+      - bytestring
+      - filepath
+      - hakyll
+      - mtl
+      - yaml
