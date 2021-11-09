@@ -19,12 +19,13 @@ import Edu qualified
 import Util (noExt, pageCompiler, pageBackHome, pageTitle, yamlCompiler)
 
 conf :: Configuration
-conf = defaultConfiguration { providerDirectory = "pages"
-                            , destinationDirectory = "_site"
-                            , deployCommand = "firebase deploy"
-                            , storeDirectory = ".cache"
-                            , tmpDirectory = ".cache/tmp"
-                            }
+conf = defaultConfiguration
+  { providerDirectory = "pages"
+  , destinationDirectory = "_site"
+  , deployCommand = "firebase deploy"
+  , storeDirectory = ".cache"
+  , tmpDirectory = ".cache/tmp"
+  }
 
 main :: IO ()
 main = hakyllWith conf $ do
@@ -41,29 +42,30 @@ main = hakyllWith conf $ do
       compile (yamlCompiler @[Profile])
 
     match "index.html" $ do
-        route idRoute
-        compile $ do
-            profiles <-
-              load "profiles.yaml" >>=
-              withItemBody (pure . filter important) >>=
-              loadAndApplyTemplate "templates/profiles-items.html" profilesContext
+      route idRoute
+      compile $ do
+        profiles <-
+          load "profiles.yaml" >>=
+          withItemBody (pure . filter important) >>=
+          loadAndApplyTemplate "templates/profiles-items.html" profilesContext
 
-            getResourceBody
-                >>= applyAsTemplate (constField "profiles" $ itemBody profiles)
-                >>= loadAndApplyTemplate "templates/default.html" defaultContext
-                >>= relativizeUrls
+        getResourceBody
+            >>= applyAsTemplate (constField "profiles" $ itemBody profiles)
+            >>= loadAndApplyTemplate "templates/default.html" defaultContext
+            >>= relativizeUrls
 
     match ("css/**" .||. "js/**" .||. "img/**") $ do
       route   idRoute
       compile compressCssCompiler
 
     create ["profiles.html"] $ do
-        route noExt
-        compile $ loadBody "profiles.yaml"
-              >>= makeItem
-              >>= loadAndApplyTemplate "templates/profiles-items.html" profilesContext
-              >>= loadAndApplyTemplate "templates/profiles.html" defaultContext
-              >>= pageCompiler (pageTitle "Other profiles" <> pageBackHome)
+      route noExt
+      compile
+          $ loadBody "profiles.yaml"
+        >>= makeItem
+        >>= loadAndApplyTemplate "templates/profiles-items.html" profilesContext
+        >>= loadAndApplyTemplate "templates/profiles.html" defaultContext
+        >>= pageCompiler (pageTitle "Other profiles" <> pageBackHome)
 
     Edu.rules
 
@@ -73,11 +75,12 @@ main = hakyllWith conf $ do
 
 --------------------------------------------------------------------------------
 
-data Profile = Profile { title :: String
-                       , url :: String
-                       , important :: Bool
-                       , icon :: Maybe String
-                       }
+data Profile = Profile
+  { title :: String
+  , url :: String
+  , important :: Bool
+  , icon :: Maybe String
+  }
   deriving stock Generic
   deriving anyclass Binary
 
