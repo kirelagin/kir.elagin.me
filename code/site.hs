@@ -11,7 +11,7 @@ import Control.Applicative (empty)
 import Control.Monad.Except (throwError)
 import Data.Aeson.Types
 import Data.Binary (Binary)
-import Data.ByteString (ByteString)
+import Data.ByteString.Lazy (ByteString, toStrict)
 import Data.Maybe (fromMaybe)
 import Data.String (fromString)
 import qualified Data.Yaml as Yaml
@@ -95,19 +95,19 @@ instance FromJSON Profile where
   parseJSON invalid    = typeMismatch "Profile" invalid
 
 profilesCompiler :: Compiler (Item [Profile])
-profilesCompiler = getResourceBody >>= withItemBody (fromyaml . fromString)
+profilesCompiler = getResourceLBS >>= withItemBody fromyaml
   where
     fromyaml :: ByteString -> Compiler [Profile]
     fromyaml bs =
-      case Yaml.decodeEither' bs of
+      case Yaml.decodeEither' (toStrict bs) of
         Right profiles -> pure profiles
         Left parseExc -> throwError [Yaml.prettyPrintParseException parseExc]
 
 profilesContext :: Context [Profile]
-profilesContext = listFieldWith "profiles" profileContext f <> missingField
+profilesContext = listFieldWith "profiles" profileContext (pure . f) <> missingField
   where
-    f :: Item [Profile] -> Compiler [Item Profile]
-    f = return . sequence
+    f :: Item [Profile] -> [Item Profile]
+    f = map (\p@Profile{title} -> Item (fromString $ "profile/" <> title) p) . itemBody
 
     profileContext :: Context Profile
     profileContext = mconcat
