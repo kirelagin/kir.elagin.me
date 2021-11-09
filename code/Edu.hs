@@ -9,7 +9,6 @@
 
 module Edu (rules) where
 
-import Data.Monoid ((<>))
 import Hakyll
 import System.FilePath ((</>), takeFileName, takeDirectory)
 

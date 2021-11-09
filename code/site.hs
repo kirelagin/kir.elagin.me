@@ -12,7 +12,6 @@ import Control.Monad.Except (throwError)
 import Data.Aeson.Types
 import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
-import Data.Monoid ((<>))
 import Data.String (fromString)
 import qualified Data.Yaml as Yaml
 import Hakyll

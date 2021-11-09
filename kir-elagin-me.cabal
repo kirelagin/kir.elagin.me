@@ -1,0 +1,46 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.34.4.
+--
+-- see: https://github.com/sol/hpack
+
+name:           kir-elagin-me
+version:        0.3.0.0
+author:         Kirill Elagin <https://kir.elagin.me/>
+maintainer:     Kirill Elagin <https://kir.elagin.me/>
+build-type:     Simple
+
+executable site
+  main-is: site.hs
+  other-modules:
+      Edu
+      Util
+  hs-source-dirs:
+      code
+  default-extensions:
+      ApplicativeDo
+      BangPatterns
+      DeriveGeneric
+      FlexibleContexts
+      FlexibleInstances
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      MultiParamTypeClasses
+      NamedFieldPuns
+      OverloadedStrings
+      RankNTypes
+      ScopedTypeVariables
+      StandaloneDeriving
+      TemplateHaskell
+      TupleSections
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates -Wpartial-fields -Wmissing-home-modules -Widentities -Wredundant-constraints -Wcpp-undef
+  build-depends:
+      aeson
+    , base
+    , bytestring
+    , filepath
+    , hakyll
+    , mtl
+    , yaml
+  default-language: Haskell2010

@@ -1,6 +1,9 @@
-resolver: lts-14.13
+resolver: lts-18.16
 packages:
   - '.'
 
 extra-deps:
-  - hakyll-4.13.0.0@sha256:bb5cea5e4f88fd3e6818b86437cddf49755afb176d7675ff50c78c31a2f9c687,8751
+  - hakyll-4.15.1.0@sha256:df90fdb1e7e09e90557ad23a6d402ce042f820f690595e7e73db82220edcadcf,9924
+
+nix:
+  packages: [ zlib ]

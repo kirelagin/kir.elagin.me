@@ -12,7 +12,6 @@ module Util ( noExt
             , pageTitle, pageBack, pageBackHome
             ) where
 
-import Data.Monoid ((<>))
 import Hakyll.Core.Compiler (Compiler)
 import Hakyll.Core.Identifier (toFilePath)
 import Hakyll.Core.Item (Item)
