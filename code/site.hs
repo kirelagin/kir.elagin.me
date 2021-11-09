@@ -10,10 +10,12 @@
 import Control.Applicative (empty)
 import Control.Monad.Except (throwError)
 import Data.Aeson.Types
+import Data.Binary (Binary)
 import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
 import Data.String (fromString)
 import qualified Data.Yaml as Yaml
+import GHC.Generics (Generic)
 import Hakyll
 
 import qualified Edu
@@ -37,13 +39,20 @@ main = hakyllWith conf $ do
       route   idRoute
       compile copyFileCompiler
 
+
+    match "profiles.yaml" $
+      compile profilesCompiler
+
     match "index.html" $ do
         route idRoute
         compile $ do
-            profiles <- loadBody (setVersion (Just "important") "profiles.yaml")
+            profiles <-
+              load "profiles.yaml" >>=
+              withItemBody (pure . filter important) >>=
+              loadAndApplyTemplate "templates/profiles-items.html" profilesContext
 
             getResourceBody
-                >>= applyAsTemplate (constField "profiles" profiles)
+                >>= applyAsTemplate (constField "profiles" $ itemBody profiles)
                 >>= loadAndApplyTemplate "templates/default.html" defaultContext
                 >>= relativizeUrls
 
@@ -51,18 +60,11 @@ main = hakyllWith conf $ do
       route   idRoute
       compile compressCssCompiler
 
-    match "profiles.yaml" $ version "all" $
-      compile $ profilesCompiler
-            >>= loadAndApplyTemplate "templates/profiles-items.html" profilesContext
-    match "profiles.yaml" $ version "important" $
-      compile $ profilesCompiler
-            >>= withItemBody (return . filter important)
-            >>= loadAndApplyTemplate "templates/profiles-items.html" profilesContext
-
     create ["profiles.html"] $ do
         route noExt
-        compile $ loadBody (setVersion (Just "all") "profiles.yaml")
+        compile $ loadBody "profiles.yaml"
               >>= makeItem
+              >>= loadAndApplyTemplate "templates/profiles-items.html" profilesContext
               >>= loadAndApplyTemplate "templates/profiles.html" defaultContext
               >>= pageCompiler (pageTitle "Other profiles" <> pageBackHome)
 
@@ -79,6 +81,12 @@ data Profile = Profile { title :: String
                        , important :: Bool
                        , icon :: Maybe String
                        }
+  deriving stock Generic
+  deriving anyclass Binary
+
+instance Writable [Profile] where
+  write _ _ = pure ()
+
 instance FromJSON Profile where
   parseJSON (Object v) = Profile <$> v .: "title"
                                  <*> v .: "url"

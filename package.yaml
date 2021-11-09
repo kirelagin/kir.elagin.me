@@ -5,7 +5,9 @@ author: Kirill Elagin <https://kir.elagin.me/>
 default-extensions:
   - ApplicativeDo
   - BangPatterns
+  - DeriveAnyClass
   - DeriveGeneric
+  - DerivingStrategies
   - FlexibleContexts
   - FlexibleInstances
   - GeneralizedNewtypeDeriving
@@ -46,6 +48,7 @@ executables:
       - base
 
       - aeson
+      - binary
       - bytestring
       - filepath
       - hakyll

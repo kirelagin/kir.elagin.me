@@ -20,7 +20,9 @@ executable site
   default-extensions:
       ApplicativeDo
       BangPatterns
+      DeriveAnyClass
       DeriveGeneric
+      DerivingStrategies
       FlexibleContexts
       FlexibleInstances
       GeneralizedNewtypeDeriving
@@ -38,6 +40,7 @@ executable site
   build-depends:
       aeson
     , base
+    , binary
     , bytestring
     , filepath
     , hakyll
