@@ -8,18 +8,15 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 import Control.Applicative (empty)
-import Control.Monad.Except (throwError)
-import Data.Aeson.Types
+import Data.Aeson ((.:), (.:?), FromJSON (parseJSON), withObject)
 import Data.Binary (Binary)
-import Data.ByteString.Lazy (ByteString, toStrict)
 import Data.Maybe (fromMaybe)
 import Data.String (fromString)
-import qualified Data.Yaml as Yaml
 import GHC.Generics (Generic)
 import Hakyll
 
-import qualified Edu
-import Util
+import Edu qualified
+import Util (noExt, pageCompiler, pageBackHome, pageTitle, yamlCompiler)
 
 conf :: Configuration
 conf = defaultConfiguration { providerDirectory = "pages"
@@ -41,7 +38,7 @@ main = hakyllWith conf $ do
 
 
     match "profiles.yaml" $
-      compile profilesCompiler
+      compile (yamlCompiler @[Profile])
 
     match "index.html" $ do
         route idRoute
@@ -88,20 +85,11 @@ instance Writable [Profile] where
   write _ _ = pure ()
 
 instance FromJSON Profile where
-  parseJSON (Object v) = Profile <$> v .: "title"
-                                 <*> v .: "url"
-                                 <*> (fromMaybe False <$> v .:? "important")
-                                 <*> v .:? "icon"
-  parseJSON invalid    = typeMismatch "Profile" invalid
-
-profilesCompiler :: Compiler (Item [Profile])
-profilesCompiler = getResourceLBS >>= withItemBody fromyaml
-  where
-    fromyaml :: ByteString -> Compiler [Profile]
-    fromyaml bs =
-      case Yaml.decodeEither' (toStrict bs) of
-        Right profiles -> pure profiles
-        Left parseExc -> throwError [Yaml.prettyPrintParseException parseExc]
+  parseJSON = withObject "Profile" $ \v -> Profile
+    <$> v .: "title"
+    <*> v .: "url"
+    <*> (fromMaybe False <$> v .:? "important")
+    <*> v .:? "icon"
 
 profilesContext :: Context [Profile]
 profilesContext = listFieldWith "profiles" profileContext (pure . f) <> missingField
