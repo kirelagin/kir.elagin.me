@@ -5,8 +5,8 @@ variables:
 
 build:
   stage: build
-  only:
-    - master
+  rules:
+    - when: on_success
   before_script:
     - stack config set system-ghc --global true
     - stack config set install-ghc --global false
@@ -23,8 +23,8 @@ build:
 
 pages:
   stage: deploy
-  only:
-    - master
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
   script:
     - mv _site public
   artifacts:
