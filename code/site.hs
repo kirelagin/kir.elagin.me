@@ -29,6 +29,20 @@ conf = defaultConfiguration
 
 main :: IO ()
 main = hakyllWith conf $ do
+
+    ----
+    -- Load data
+    ----
+
+    match "templates/**" $ compile templateCompiler
+
+    match "profiles.yaml" $ compile (yamlCompiler @[Profile])
+
+
+    ----
+    -- Static
+    ----
+
     match (fromList ["404.html", "favicon.ico", "favicon.png", "humans.txt", "robots.txt"]) $ do
       route   idRoute
       compile copyFileCompiler
@@ -37,9 +51,14 @@ main = hakyllWith conf $ do
       route   idRoute
       compile copyFileCompiler
 
+    match ("css/**" .||. "js/**" .||. "img/**") $ do
+      route   idRoute
+      compile compressCssCompiler
 
-    match "profiles.yaml" $
-      compile (yamlCompiler @[Profile])
+
+    ----
+    -- Render data
+    ----
 
     match "index.html" $ do
       route idRoute
@@ -54,10 +73,6 @@ main = hakyllWith conf $ do
             >>= loadAndApplyTemplate "templates/default.html" defaultContext
             >>= relativizeUrls
 
-    match ("css/**" .||. "js/**" .||. "img/**") $ do
-      route   idRoute
-      compile compressCssCompiler
-
     create ["profiles.html"] $ do
       route noExt
       compile
@@ -68,9 +83,6 @@ main = hakyllWith conf $ do
         >>= pageCompiler (pageTitle "Other profiles" <> pageBackHome)
 
     Edu.rules
-
-    {- Boring -}
-    match "templates/**" $ compile templateCompiler
 
 
 --------------------------------------------------------------------------------
