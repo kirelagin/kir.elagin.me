@@ -1,4 +1,6 @@
-# www.robotstxt.org/
+# SPDX-FileCopyrightText: 2021 Kirill Elagin <https://kir.elagin.me/>
+#
+# SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Allow crawling of all content
 User-agent: *

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2021 Kirill Elagin <https://kir.elagin.me/>
+#
+# SPDX-License-Identifier: CC0-1.0
 
 {
   inputs = {
@@ -34,6 +37,10 @@
             modules = [ serokell-nix.lib.haskell.ciBuildOptions ];
           };
       in flake // {
+          checks.reuse = pkgs.runCommand "reuse-lint" {} ''
+            ${pkgs.reuse}/bin/reuse --root "${./.}" lint > "$out"
+          '';
+
           defaultPackage = flake.packages."kir-elagin-me:exe:site";
           defaultApp = flake.apps."kir-elagin-me:exe:site";
         }

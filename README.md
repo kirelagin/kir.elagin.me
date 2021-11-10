@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2021 Kirill Elagin <https://kir.elagin.me/>
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 This is the source of the [kir.elagin.me](https://kir.elagin.me/) website.
 
 ## Usage
@@ -39,4 +45,4 @@ This work is licensed under a [Creative Commons Attribution-ShareAlike 4.0 Inter
 
 ![Creative Commons Zero 1.0](https://licensebuttons.net/p/zero/1.0/80x15.png)
 Additionally, to the extent possible under law, I have waived all copyright
-and related or neighboring rights to the code in the `code` directory.
+and related or neighboring rights to the code.

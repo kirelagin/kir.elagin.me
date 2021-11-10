@@ -1,9 +1,6 @@
-{-
-   This is free and unencumbered software released into the public domain.
-   See <https://unlicense.org/>.
-
-   -- Kirill Elagin <https://kir.elagin.me/>
--}
+-- SPDX-FileCopyrightText: 2021 Kirill Elagin <https://kir.elagin.me/>
+--
+-- SPDX-License-Identifier: CC0-1.0
 
 {-# LANGUAGE OverloadedStrings #-}
 
