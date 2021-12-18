@@ -8,12 +8,11 @@ import Control.Applicative (empty)
 import Data.Aeson ((.:), (.:?), FromJSON (parseJSON), withObject)
 import Data.Binary (Binary)
 import Data.Maybe (fromMaybe)
-import Data.String (fromString)
 import GHC.Generics (Generic)
 import Hakyll
 
 import Edu qualified
-import Util (noExt, pageCompiler, pageBackHome, pageTitle, yamlCompiler)
+import Util (noExt, pageCompiler, pageBackHome, yamlCompiler)
 
 conf :: Configuration
 conf = defaultConfiguration
@@ -33,7 +32,7 @@ main = hakyllWith conf $ do
 
     match "templates/**" $ compile templateCompiler
 
-    match "profiles.yaml" $ compile (yamlCompiler @[Profile])
+    match "data/profiles.yaml" $ compile (yamlCompiler @[Profile])
 
 
     ----
@@ -59,25 +58,18 @@ main = hakyllWith conf $ do
 
     match "index.html" $ do
       route idRoute
-      compile $ do
-        profiles <-
-          load "profiles.yaml" >>=
-          withItemBody (pure . filter important) >>=
-          loadAndApplyTemplate "templates/profiles-items.html" profilesContext
-
+      compile $
         getResourceBody
-            >>= applyAsTemplate (constField "profiles" $ itemBody profiles)
-            >>= loadAndApplyTemplate "templates/default.html" defaultContext
-            >>= relativizeUrls
+          >>= applyAsTemplate profilesContext
+          >>= loadAndApplyTemplate "templates/default.html" defaultContext
+          >>= relativizeUrls
 
-    create ["profiles.html"] $ do
+    match "profiles.html" $ do
       route noExt
-      compile
-          $ loadBody "profiles.yaml"
-        >>= makeItem
-        >>= loadAndApplyTemplate "templates/profiles-items.html" profilesContext
-        >>= loadAndApplyTemplate "templates/profiles.html" defaultContext
-        >>= pageCompiler (pageTitle "Other profiles" <> pageBackHome)
+      compile $
+        getResourceBody
+          >>= applyAsTemplate profilesContext
+          >>= pageCompiler pageBackHome
 
     Edu.rules
 
@@ -103,15 +95,13 @@ instance FromJSON Profile where
     <*> (fromMaybe False <$> v .:? "important")
     <*> v .:? "icon"
 
-profilesContext :: Context [Profile]
-profilesContext = listFieldWith "profiles" profileContext (pure . f) <> missingField
+profilesContext :: Context a
+profilesContext = listField "profiles" profileContext (sequenceA <$> load "data/profiles.yaml")
   where
-    f :: Item [Profile] -> [Item Profile]
-    f = map (\p@Profile{title} -> Item (fromString $ "profile/" <> title) p) . itemBody
-
     profileContext :: Context Profile
     profileContext = mconcat
       [ field "title" (return . title . itemBody)
       , field "url" (return . url . itemBody)
       , field "icon" (maybe empty return . icon . itemBody)
+      , boolField "important" (important . itemBody)
       ] <> missingField

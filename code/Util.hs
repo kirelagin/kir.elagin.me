@@ -6,7 +6,7 @@
 
 module Util ( noExt
             , pageCompiler
-            , pageTitle, pageBack, pageBackHome
+            , pageBack, pageBackHome
             , yamlCompiler
             ) where
 
@@ -57,9 +57,6 @@ pageCompiler ctx item = return item
                       <> constField "nav_back_title" "back"
                       <> bodyField "body"
                       <> missingField
-
-pageTitle :: String -> Context String
-pageTitle title = constField "title" title
 
 pageBack :: (String -> Context String) -> (String -> Context String ) -> Context String
 pageBack backUrl backTitle = backUrl   "nav_back_url"
