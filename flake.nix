@@ -43,6 +43,13 @@
 
           defaultPackage = flake.packages."kir-elagin-me:exe:site";
           defaultApp = flake.apps."kir-elagin-me:exe:site";
+
+          apps = flake.apps // {
+            firebase = {
+              type = "app";
+              program = "${pkgs.lib.getBin pkgs.nodePackages.firebase-tools}/bin/firebase";
+            };
+          };
         }
     );
 }
