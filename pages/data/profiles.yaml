@@ -5,7 +5,7 @@
 - title: Facebook
   url: https://facebook.com/kirelagin
   icon: facebook
-  important: true
+  important: false
 
 - title: VK
   url: https://vk.com/kirelagin
@@ -32,6 +32,7 @@
 - title: Stack Overflow
   url: https://stackoverflow.com/users/603094/kirelagin
   icon: stack-overflow
+  important: true
 
 - title: LinkedIn
   url: https://linkedin.com/in/kirelagin
