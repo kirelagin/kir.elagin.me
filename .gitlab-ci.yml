@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2021 Kirill Elagin <https://kir.elagin.me/>
+# SPDX-FileCopyrightText: 2024 Kirill Elagin <https://kir.elagin.me/>
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -48,9 +48,11 @@ production:
   variables:
     npm_config_prefix: "$CI_PROJECT_DIR/.npm"
   before_script:
+    - apk add curl bash
+    - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
     - npm i -g firebase-tools
   script:
-    - '"$npm_config_prefix"/bin/firebase --project "$FIREBASE_PROJECT" --token "$FIREBASE_TOKEN" deploy'
+    - GOOGLE_APPLICATION_CREDENTIALS=./.secure_files/service-account.json "$npm_config_prefix"/bin/firebase --project "$FIREBASE_PROJECT" deploy
   cache:
     key: nodejs
     paths:
