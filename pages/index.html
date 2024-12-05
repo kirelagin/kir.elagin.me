@@ -46,7 +46,7 @@ title: Home
 
     <section id="elsewhere">
         <h2>Elsewhere <small><a href="/profiles/">more</a></small></h2>
-        <ul class="fa-bullets">
+        <ul class="icon-bullets">
             $for(profiles)$
               $if(important)$
                   $partial("templates/profiles-item.html")$
@@ -57,16 +57,22 @@ title: Home
 
     <section id="contacts">
         <h2>Get in touch</h2>
-        <ul class="fa-bullets">
+        <ul class="icon-bullets">
             <li>
                 <a href="mailto:kirelagin@gmail.com">
-                    <i class="fa fa-fw fa-envelope"></i>
+                    <i class="fa-fw fa-solid fa-envelope"></i>
                     kirelagin@gmail.com
                 </a>
             </li>
             <li>
+                <a href="https://matrix.to/#/@kirelagin:matrix.org">
+                    <i class="fa-fw fa-solid fa-message"></i>
+                    @kirelagin:matrix.org
+                </a>
+            </li>
+            <li>
                 <a href="https://telegram.me/kirelagin">
-                    <i class="fa fa-fw fa-telegram"></i>
+                    <i class="fa-fw fa-brands fa-telegram"></i>
                     kirelagin
                 </a>
             </li>
@@ -77,6 +83,6 @@ title: Home
 <footer id="source" class="container" style="">
     <hr>
     <a href="https://gitlab.com/kirelagin/kir.elagin.me/">
-        <span style="text-decoration: underline">source</span> on <i class="fa fa-gitlab"></i>
+        <span style="text-decoration: underline">source</span> on <i class="fa-brands fa-gitlab"></i>
     </a>
 </footer>

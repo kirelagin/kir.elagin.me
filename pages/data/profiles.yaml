@@ -4,77 +4,77 @@
 
 - title: Facebook
   url: https://facebook.com/kirelagin
-  icon: facebook
+  icon: fa-brands fa-facebook
   important: false
 
 - title: VK
   url: https://vk.com/kirelagin
-  icon: vk
+  icon: fa-brands fa-vk
 
 - title: Twitter
   url: https://twitter.com/kirelagin
-  icon: twitter
+  icon: fa-brands fa-twitter
   important: true
 
 - title: Diaspora
   url: https://joindiaspora.com/u/kirelagin
-  icon: asterisk
+  icon: fa-brands fa-diaspora
 
 - title: GitHub
   url: https://github.com/kirelagin
-  icon: github
+  icon: fa-brands fa-github
   important: true
 
 - title: GitLab
   url: https://gitlab.com/kirelagin
-  icon: gitlab
+  icon: fa-brands fa-gitlab
 
 - title: Stack Overflow
   url: https://stackoverflow.com/users/603094/kirelagin
-  icon: stack-overflow
+  icon: fa-brands fa-stack-overflow
   important: true
 
 - title: LinkedIn
   url: https://linkedin.com/in/kirelagin
-  icon: linkedin
+  icon: fa-brands fa-linkedin
   important: true
 
 - title: HackerRank
   url: https://www.hackerrank.com/kirelagin
-  icon: keyboard-o
+  icon: fa-brands fa-hackerrank
 
 - title: Upwork
   url: https://www.upwork.com/freelancers/~013bd4aea8d0940bd0
-  icon: briefcase
+  icon: fa-brands fa-upwork
 
 - title: Wikipedia
   url: https://en.wikipedia.org/wiki/User:Kirelagin
-  icon: wikipedia-w
+  icon: fa-brands fa-wikipedia-w
 
 - title: Steam
   url: https://steamcommunity.com/id/kirelagin
-  icon: steam
+  icon: fa-brands fa-steam
 
 - title: Twitch
   url: https://www.twitch.tv/kirelagin
-  icon: twitch
+  icon: fa-brands fa-twitch
 
 - title: Coursera
   url: https://www.coursera.org/user/i/0b8e73b5b23a129d0f2a08687d86351e
-  icon: graduation-cap
+  icon: fa-solid fa-graduation-cap
 
 - title: Duolingo
   url: https://www.duolingo.com/kirelagin
-  icon: language
+  icon: fa-solid fa-language
 
 - title: italki
   url: https://www.italki.com/user/5815130
-  icon: commenting-o
+  icon: fa-regular fa-comment-dots
 
 - title: Airbnb
   url: https://www.airbnb.com/users/show/15218005
-  icon: bed
+  icon: fa-brands fa-airbnb
 
 - title: CouchSurfing
   url: https://www.couchsurfing.com/people/kirelagin
-  icon: home
+  icon: fa-solid fa-home

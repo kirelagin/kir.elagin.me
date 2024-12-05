@@ -81,13 +81,16 @@ main a:hover {
     background-color: #eee;
 }
 main a:after {
-    content: "\FEFF\F0C1";
-    font-family: "FontAwesome";
+    content: "\f0c1";  /* fa-link */
+    font: var(--fa-font-solid);
     vertical-align: super;
     font-size: 0.55em;
     position: relative;
     left: -0.1em;
     top: -0.3em;
+    /* flip */
+    display: inline-block;
+    transform: scaleX(-1);
 }
 main:hover a:after {
     color: blue;
@@ -148,17 +151,19 @@ main.page-index h1 {
     margin-bottom: 0;
 }
 
-ul.fa-bullets {
+ul.icon-bullets {
     list-style-type: none;
     padding-left: 0;
 }
 
-ul.fa-bullets > li i.fa-fw {
+ul.icon-bullets > li i.fa-fw {
     margin-right: 0.1em;
 }
 
-ul.fa-bullets a:after {
+ul.icon-bullets a:after {
     content: "";
+    /* fixup flip */
+    display: inline;
 }
 
 div#positions ul {
