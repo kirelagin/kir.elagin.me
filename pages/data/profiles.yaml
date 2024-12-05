@@ -16,9 +16,9 @@
   icon: fa-brands fa-twitter
   important: true
 
-- title: Diaspora
-  url: https://joindiaspora.com/u/kirelagin
-  icon: fa-brands fa-diaspora
+- title: Bluesky
+  url: https://bsky.app/profile/kir.elagin.me
+  icon: fa-brands fa-bluesky
 
 - title: GitHub
   url: https://github.com/kirelagin
@@ -55,9 +55,21 @@
   url: https://steamcommunity.com/id/kirelagin
   icon: fa-brands fa-steam
 
+- title: Discord
+  url: https://discord.com/users/kirelagin
+  icon: fa-brands fa-discord
+
 - title: Twitch
   url: https://www.twitch.tv/kirelagin
   icon: fa-brands fa-twitch
+
+- title: YouTube
+  url: https://www.youtube.com/@kirelagin
+  icon: fa-brands fa-youtube
+
+- title: YouTube Music
+  url: https://music.youtube.com/@kirelagin
+  icon: fa-solid fa-music
 
 - title: Coursera
   url: https://www.coursera.org/user/i/0b8e73b5b23a129d0f2a08687d86351e
