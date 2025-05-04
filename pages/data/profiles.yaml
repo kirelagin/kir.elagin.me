@@ -72,20 +72,16 @@
   icon: fa-solid fa-music
 
 - title: Coursera
-  url: https://www.coursera.org/user/i/0b8e73b5b23a129d0f2a08687d86351e
+  url: https://www.coursera.org/learner/kirelagin
   icon: fa-solid fa-graduation-cap
 
 - title: Duolingo
-  url: https://www.duolingo.com/kirelagin
+  url: https://www.duolingo.com/profile/kirelagin
   icon: fa-solid fa-language
 
 - title: italki
   url: https://www.italki.com/user/5815130
   icon: fa-regular fa-comment-dots
-
-- title: Airbnb
-  url: https://www.airbnb.com/users/show/15218005
-  icon: fa-brands fa-airbnb
 
 - title: CouchSurfing
   url: https://www.couchsurfing.com/people/kirelagin
