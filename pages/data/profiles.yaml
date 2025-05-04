@@ -51,6 +51,10 @@
   url: https://en.wikipedia.org/wiki/User:Kirelagin
   icon: fa-brands fa-wikipedia-w
 
+- title: OpenStreetMap
+  url: https://www.openstreetmap.org/user/kirelagin
+  icon: fa-solid fa-map-location
+
 - title: Steam
   url: https://steamcommunity.com/id/kirelagin
   icon: fa-brands fa-steam
