@@ -8,7 +8,7 @@ build:
   stage: build
   rules:
     - when: on_success
-  image: haskell:9.6.4
+  image: haskell:9.10.3
   variables:
     STACK_ROOT: "$CI_PROJECT_DIR/.stack-root"
   before_script:
