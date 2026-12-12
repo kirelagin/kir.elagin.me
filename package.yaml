@@ -6,26 +6,7 @@ name: kir-elagin-me
 version: 0.3.0.0
 author: Kirill Elagin <https://kir.elagin.me/>
 
-default-extensions:
-  - ApplicativeDo
-  - BangPatterns
-  - DeriveAnyClass
-  - DeriveGeneric
-  - DerivingStrategies
-  - FlexibleContexts
-  - FlexibleInstances
-  - GeneralizedNewtypeDeriving
-  - ImportQualifiedPost
-  - LambdaCase
-  - MultiParamTypeClasses
-  - NamedFieldPuns
-  - OverloadedStrings
-  - RankNTypes
-  - ScopedTypeVariables
-  - StandaloneDeriving
-  - TemplateHaskell
-  - TupleSections
-  - TypeApplications
+language: GHC2024
 
 ghc-options:
   - -Wall
