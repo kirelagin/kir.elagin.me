@@ -27,5 +27,6 @@ executable site
     , filepath
     , hakyll
     , mtl
+    , optparse-applicative
     , text
     , yaml

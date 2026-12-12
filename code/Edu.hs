@@ -11,12 +11,12 @@ import System.FilePath ((</>), takeFileName, takeDirectory)
 
 import Util
 
-rules :: Rules ()
-rules = do
+rules :: Context String -> Rules ()
+rules siteCtx = do
     match "edu/_courses/*/course.md" $ do
       compile pandocCompiler
 
-    match "edu/_courses/*/*-*.md" lectureRules
+    match "edu/_courses/*/*-*.md" $ lectureRules siteCtx
 
     match ("edu/_courses/*/*" .&&. complement "edu/_courses/*/*.md") $ do
       route $ gsubRoute "_courses/" (const "")
@@ -26,14 +26,14 @@ rules = do
       route idRoute
       compile $ getResourceBody
             >>= indexCompiler
-            >>= pageCompiler pageBackHome
+            >>= pageCompiler (siteCtx <> pageBackHome)
 
-lectureRules :: Rules ()
-lectureRules = do
+lectureRules :: Context String -> Rules ()
+lectureRules siteCtx = do
     route lectureRoute
     compile $ pandocCompiler
           >>= loadAndApplyTemplate "templates/edu/lecture.html" ctx
-          >>= pageCompiler ctx
+          >>= pageCompiler (siteCtx <> ctx)
   where
     lectureRoute :: Routes
     lectureRoute = gsubRoute "_courses/" (const "") `composeRoutes` setExtension "html"
