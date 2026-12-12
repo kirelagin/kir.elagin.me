@@ -17,26 +17,6 @@ executable site
       Util
   hs-source-dirs:
       code
-  default-extensions:
-      ApplicativeDo
-      BangPatterns
-      DeriveAnyClass
-      DeriveGeneric
-      DerivingStrategies
-      FlexibleContexts
-      FlexibleInstances
-      GeneralizedNewtypeDeriving
-      ImportQualifiedPost
-      LambdaCase
-      MultiParamTypeClasses
-      NamedFieldPuns
-      OverloadedStrings
-      RankNTypes
-      ScopedTypeVariables
-      StandaloneDeriving
-      TemplateHaskell
-      TupleSections
-      TypeApplications
   ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates -Wpartial-fields -Wmissing-home-modules -Widentities -Wredundant-constraints -Wcpp-undef
   build-depends:
       aeson
@@ -47,4 +27,4 @@ executable site
     , mtl
     , text
     , yaml
-  default-language: Haskell2010
+  default-language: GHC2024
