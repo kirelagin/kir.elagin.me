@@ -6,9 +6,11 @@ workflows:
     '.github/workflows/build.yml':
         - 'actions/checkout@v7'
         - 'actions/deploy-pages@v5'
+        - 'actions/download-artifact@v8'
         - 'actions/upload-artifact@v7'
         - 'actions/upload-pages-artifact@v5'
         - 'cachix/install-nix-action@v32'
+        - 'google-github-actions/auth@v3'
 dependencies:
     'actions/checkout@v7':
         ref: 'v7'
@@ -20,6 +22,11 @@ dependencies:
         commit: 'sha1-368f82528645a54fb793d4d04e342629a3f51346'
         owner_id: 44036562
         repo_id: 438112499
+    'actions/download-artifact@v8':
+        ref: 'v8'
+        commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
+        owner_id: 44036562
+        repo_id: 192626254
     'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f':
         ref: 'v7.0.0'
         commit: 'sha1-bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
@@ -42,3 +49,8 @@ dependencies:
         commit: 'sha1-382a9ed9481c7c1f94f68b72ef105b3417c73877'
         owner_id: 36824654
         repo_id: 212301524
+    'google-github-actions/auth@v3':
+        ref: 'v3'
+        commit: 'sha1-7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
+        owner_id: 71461757
+        repo_id: 407242578

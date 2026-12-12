@@ -2,16 +2,12 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
-name: Build and preview
+name: Build and deploy
 
 on:
   push:
     branches: ['**']
   pull_request:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -19,6 +15,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,7 +40,7 @@ jobs:
           path: _site/
           overwrite: true
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
 
       - uses: actions/upload-pages-artifact@v5
         if: *publish
@@ -52,6 +51,9 @@ jobs:
     needs: build
     if: *publish
     runs-on: ubuntu-slim
+    concurrency:
+      group: github-pages
+      cancel-in-progress: true
     permissions:
       pages: write
       id-token: write
@@ -61,3 +63,33 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deploy
+
+  production:
+    needs: preview
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      id-token: write
+    # Require approval in Settings → Environments → production.
+    environment:
+      name: production
+      url: https://kir.elagin.me/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: production
+          path: _site
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.SERVICE_ACCOUNT }}
+          project_id: ${{ vars.FIREBASE_PROJECT }}
+      - name: Publish to Firebase Hosting
+        env:
+          FIREBASE_PROJECT: ${{ vars.FIREBASE_PROJECT }}
+        run: |
+          npx --yes --ignore-scripts firebase-tools@15.39.0 deploy --only hosting \
+            --project "${FIREBASE_PROJECT:?}" --non-interactive --message "$GITHUB_SHA"
