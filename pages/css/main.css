@@ -108,7 +108,14 @@ pre.sourceCode a::after {
 
 
 .container {
-    margin-inline: 10px;
+    margin-inline: auto;
+    padding-inline: 10px;
+}
+
+@media screen {
+    .container {
+        max-inline-size: 460px;
+    }
 }
 
 header {
@@ -148,11 +155,6 @@ section > h1, section > h2 {
 
 
 @media screen and (min-width: 480px) {
-    .container {
-        max-inline-size: 460px;  /* media.min-width - 2 * .container.padding */
-        margin-inline: auto;
-    }
-
     main {
         margin-block-start: 2em;
     }
