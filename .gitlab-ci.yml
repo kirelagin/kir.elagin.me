@@ -8,25 +8,15 @@ build:
   stage: build
   rules:
     - when: on_success
-  image: haskell:9.10.3
+  image: nixos/nix:2.35.6
   variables:
-    STACK_ROOT: "$CI_PROJECT_DIR/.stack-root"
-  before_script:
-    - test -e .stack-root && touch .gitlab-do-not-cache-stack-root
-    - stack config set system-ghc --global true
-    - stack config set install-ghc --global false
-    - stack install --only-dependencies
+    NIX_CONFIG: "experimental-features = nix-command flakes"
   script:
-    - stack build --exec 'site build'
-  after_script:
-    - test -f .gitlab-do-not-cache-stack-root && mv .stack-root ._stack-root
+    - nix build --no-update-lock-file
+    - cp -rL result _site
   artifacts:
     paths:
       - _site
-  cache:
-    paths:
-      - .stack-root
-      - .stack-work
 
 pages:
   stage: deploy
