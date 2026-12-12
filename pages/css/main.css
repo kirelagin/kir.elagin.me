@@ -221,6 +221,9 @@ footer#source > hr {
 footer#source > a {
     text-decoration: none;
 }
+footer#source .fa-gitlab::before {
+    content: var(--fa) / "GitLab";
+}
 
 
 /* ==========================================================================
