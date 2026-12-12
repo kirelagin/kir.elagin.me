@@ -43,11 +43,11 @@ main = hakyllWith conf $ do
       route   idRoute
       compile copyFileCompiler
 
-    match (fromList ["cv.pdf"]) $ do
+    match ("cv.pdf" .||. "js/**" .||. "img/**") $ do
       route   idRoute
       compile copyFileCompiler
 
-    match ("css/**" .||. "js/**" .||. "img/**") $ do
+    match "css/**" $ do
       route   idRoute
       compile compressCssCompiler
 
