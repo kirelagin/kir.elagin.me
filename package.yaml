@@ -53,7 +53,6 @@ executables:
       - base
 
       - aeson
-      - binary
       - bytestring
       - filepath
       - hakyll

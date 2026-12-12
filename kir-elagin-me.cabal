@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.34.4.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -41,7 +41,6 @@ executable site
   build-depends:
       aeson
     , base
-    , binary
     , bytestring
     , filepath
     , hakyll
