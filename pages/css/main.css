@@ -80,25 +80,31 @@ main a {
 main a:hover {
     background-color: #eee;
 }
-main a:after {
-    content: "\f0c1" / "";  /* fa-link */
-    font: var(--fa-font-solid);
-    width: 1.25em;
-    text-align: center;
-    vertical-align: super;
-    font-size: 0.55em;
-    position: relative;
-    left: -0.1em;
-    top: -0.3em;
-    /* flip */
-    display: inline-block;
-    transform: scaleX(-1);
-}
-main:hover a:after {
-    color: blue;
-}
-main a:hover:after {
-    color: inherit;
+
+@media screen {
+    main a:after {
+        content: "\f0c1" / "";  /* fa-link */
+        font: var(--fa-font-solid);
+        width: 1.25em;
+        text-align: center;
+        vertical-align: super;
+        font-size: 0.55em;
+        position: relative;
+        left: -0.1em;
+        top: -0.3em;
+        /* flip */
+        display: inline-block;
+        transform: scaleX(-1);
+    }
+    main:hover a:after {
+        color: blue;
+    }
+    main a:hover:after {
+        color: inherit;
+    }
+    ul.icon-bullets a:after {
+        content: none;
+    }
 }
 
 
@@ -163,12 +169,6 @@ ul.icon-bullets {
 
 ul.icon-bullets > li i.fa-fw {
     margin-right: 0.1em;
-}
-
-ul.icon-bullets a:after {
-    content: "";
-    /* fixup flip */
-    display: inline;
 }
 
 div#positions ul {
