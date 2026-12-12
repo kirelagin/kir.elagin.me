@@ -102,4 +102,5 @@ profilesContext = listField "profiles" profileContext (sequenceA <$> loadYaml "d
       , boolField "important" (important . itemBody)
       ] <> missingField
 
-    jsonUrl = Text.unpack . encodeToLazyText . url
+    -- A literal </script> would end the JSON-LD block even inside a string.
+    jsonUrl = Text.unpack . Text.replace "<" "\\u003c" . encodeToLazyText . url
