@@ -1,30 +1,30 @@
-cabal-version: 1.12
-
--- This file has been generated from package.yaml by hpack version 0.39.6.
---
--- see: https://github.com/sol/hpack
+cabal-version: 3.0
 
 name:           kir-elagin-me
 version:        0.3.0.0
+synopsis:       Static site generator for kir.elagin.me
+description:    Build Kirill Elagin’s personal website with Hakyll.
+category:       Web
 author:         Kirill Elagin <https://kir.elagin.me/>
 maintainer:     Kirill Elagin <https://kir.elagin.me/>
+license:        CC0-1.0
 build-type:     Simple
 
 executable site
-  main-is: site.hs
-  other-modules:
-      Edu
-      Util
-  hs-source-dirs:
-      code
-  ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates -Wpartial-fields -Wmissing-home-modules -Widentities -Wredundant-constraints -Wcpp-undef
+  main-is:          site.hs
+  hs-source-dirs:   code
+  other-modules:    Edu, Util
+  default-language: GHC2024
+  ghc-options:
+    -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+    -Wpartial-fields -Wmissing-home-modules -Widentities -Wredundant-constraints
+    -Wcpp-undef
   build-depends:
-      aeson
-    , base
+    , aeson
+    , base < 5
     , bytestring
     , filepath
     , hakyll
     , mtl
     , text
     , yaml
-  default-language: GHC2024
