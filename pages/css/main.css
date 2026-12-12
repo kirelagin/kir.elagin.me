@@ -297,6 +297,7 @@ footer#source .fa-gitlab::before {
     }
 
     a[href]:after {
+        overflow-wrap: anywhere;
         content: " (" attr(href) ")";
     }
 
@@ -309,19 +310,22 @@ footer#source .fa-gitlab::before {
         content: "";
     }
 
+    pre.sourceCode {
+        overflow: visible;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
     pre,
     blockquote {
         border: 1px solid #999;
-        page-break-inside: avoid;
     }
 
-    thead {
-        display: table-header-group;
-    }
-
+    pre,
+    blockquote,
     tr,
     img {
-        page-break-inside: avoid;
+        break-inside: avoid;
     }
 
     img {
@@ -335,8 +339,9 @@ footer#source .fa-gitlab::before {
         widows: 3;
     }
 
+    h1,
     h2,
     h3 {
-        page-break-after: avoid;
+        break-after: avoid;
     }
 }
