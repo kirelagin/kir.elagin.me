@@ -215,8 +215,8 @@ footer#source > a {
 footer#source span {
     text-decoration: underline;
 }
-footer#source .fa-gitlab::before {
-    content: var(--fa) / "GitLab";
+footer#source .fa-github::before {
+    content: var(--fa) / "GitHub";
 }
 
 /* ==========================================================================
