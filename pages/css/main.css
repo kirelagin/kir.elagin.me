@@ -38,9 +38,14 @@ a {
 
 main a {
     text-decoration: none;
-    transition-property: background;
-    transition-duration: 0.2s;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    main a {
+        transition: background-color 0.2s;
+    }
+}
+
 main a:hover {
     background-color: #eee;
 }
