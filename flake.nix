@@ -27,22 +27,25 @@
             isLibrary = false;
             isExecutable = true;
             executableHaskellDepends = with pkgs.haskellPackages; [
-              aeson base bytestring filepath hakyll mtl text yaml
+              aeson base bytestring filepath hakyll mtl optparse-applicative text yaml
             ];
             license = lib.licenses.cc0;
             mainProgram = "site";
           };
-        in {
-          inherit generator;
-          default = pkgs.runCommand "kir-elagin-me" {
+          buildSite = { flags ? "", output }: pkgs.runCommand "kir-elagin-me" {
             nativeBuildInputs = [ generator ];
           } ''
             export LANG=C.UTF-8
             ln -s ${./pages} pages
-            site build
-            site check --internal-links
-            mv _site "$out"
+            site ${flags} build
+            site ${flags} check --internal-links
+            mv ${output} "$out"
           '';
+          preview = buildSite { output = "_preview"; };
+        in {
+          inherit generator preview;
+          default = preview;
+          production = buildSite { flags = "--production"; output = "_site"; };
         });
 
       apps = forEachDefaultSystem (system: {
@@ -65,7 +68,7 @@
       checks = forEachDefaultSystem (system:
         let pkgs = nixpkgs.legacyPackages.${system};
         in {
-          website = self.packages.${system}.default;
+          inherit (self.packages.${system}) preview production;
           reuse = pkgs.runCommand "reuse-lint" { } ''
             ${pkgs.reuse}/bin/reuse --root ${./.} lint > "$out"
           '';

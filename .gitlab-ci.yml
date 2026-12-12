@@ -12,11 +12,14 @@ build:
   variables:
     NIX_CONFIG: "experimental-features = nix-command flakes"
   script:
-    - nix build --no-update-lock-file
+    - nix build --no-update-lock-file .#production
     - cp -rL result _site
+    - nix build --no-update-lock-file .#preview
+    - cp -rL result _preview
   artifacts:
     paths:
       - _site
+      - _preview
 
 pages:
   stage: deploy
@@ -25,7 +28,7 @@ pages:
   rules:
     - if: '$CI_COMMIT_BRANCH == "master"'
   script:
-    - mv _site public
+    - mv _preview public
   artifacts:
     paths:
       - public

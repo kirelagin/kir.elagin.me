@@ -6,7 +6,9 @@
 
         <title>$title$ • Kirill Elagin</title>
         <meta name="author" content="Kirill Elagin (Кирилл Елагин)">
-
+$if(preview)$
+        <meta name="robots" content="noindex">
+$else$
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-GE75JF2Y2N"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
@@ -14,7 +16,7 @@
           gtag('js', new Date());
           gtag('config', 'G-GE75JF2Y2N', {'anonymize_ip': true});
         </script>
-
+$endif$
         <link rel="icon" href="/favicon.png">
 
         <link rel="stylesheet" href="/css/extern/normalize.min.css">

@@ -10,21 +10,37 @@ import Data.Aeson ((.:), (.:?), FromJSON (parseJSON), withObject)
 import Data.Maybe (fromMaybe)
 import Hakyll
 import Data.Text.Lazy qualified as Text
+import Options.Applicative qualified as Opt
 
 import Edu qualified
 import Util (noExt, pageCompiler, pageBackHome, loadYaml)
 
-conf :: Configuration
-conf = defaultConfiguration
+conf :: Bool -> Configuration
+conf production = defaultConfiguration
   { providerDirectory = "pages"
-  , destinationDirectory = "_site"
-  , deployCommand = "firebase deploy"
-  , storeDirectory = ".cache"
-  , tmpDirectory = ".cache/tmp"
+  , destinationDirectory = output
+  , deployCommand = deploy
+  , storeDirectory = cache
+  , tmpDirectory = cache ++ "/tmp"
   }
+  where
+    output = if production then "_site" else "_preview"
+    cache  = if production then ".cache" else ".cache-preview"
+    deploy = if production then "firebase deploy" else deployCommand defaultConfiguration
 
 main :: IO ()
-main = hakyllWith conf $ do
+main = do
+    (production, opts) <- Opt.customExecParser defaultParserPrefs parserInfo
+    let siteCtx = boolField "preview" (const (not production))
+    hakyllWithArgs (conf production) opts (rules siteCtx)
+  where
+    parserInfo = Opt.info (Opt.helper <*> parser) Opt.fullDesc
+    parser = (,) <$> productionFlag <*> optionParser defaultConfiguration
+    productionFlag = Opt.switch $
+      Opt.long "production" <> Opt.help "Enable analytics and indexing"
+
+rules :: Context String -> Rules ()
+rules siteCtx = do
 
     ----
     -- Load data
@@ -39,7 +55,7 @@ main = hakyllWith conf $ do
     -- Static
     ----
 
-    match (fromList ["404.html", "favicon.ico", "favicon.png", "humans.txt", "robots.txt"]) $ do
+    match (fromList ["favicon.ico", "favicon.png", "humans.txt", "robots.txt"]) $ do
       route   idRoute
       compile copyFileCompiler
 
@@ -56,12 +72,16 @@ main = hakyllWith conf $ do
     -- Render data
     ----
 
+    match "404.html" $ do
+      route idRoute
+      compile $ getResourceString >>= applyAsTemplate siteCtx
+
     match "index.html" $ do
       route idRoute
       compile $
         getResourceBody
           >>= applyAsTemplate profilesContext
-          >>= loadAndApplyTemplate "templates/default.html" defaultContext
+          >>= loadAndApplyTemplate "templates/default.html" (siteCtx <> defaultContext)
           >>= relativizeUrls
 
     match "profiles.html" $ do
@@ -69,9 +89,9 @@ main = hakyllWith conf $ do
       compile $
         getResourceBody
           >>= applyAsTemplate profilesContext
-          >>= pageCompiler pageBackHome
+          >>= pageCompiler (siteCtx <> pageBackHome)
 
-    Edu.rules
+    Edu.rules siteCtx
 
 
 --------------------------------------------------------------------------------

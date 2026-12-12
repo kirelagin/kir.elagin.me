@@ -10,10 +10,12 @@ This is the source of the [kir.elagin.me](https://kir.elagin.me/) website.
 
 Install [Nix] with flakes enabled.
 
-* `nix build` generates the website in `result/` and checks internal links.
-* `nix run . -- watch` serves a local preview and rebuilds it as you edit `pages/`.
+* `nix build` generates a preview in `result/` without Google Analytics and with
+  `noindex` on every HTML page. Use `nix build .#production` for the live site.
+* `nix run . -- watch` serves the preview and rebuilds it as you edit `pages/`.
 * `nix develop` provides GHC, Cabal, and the generator’s dependencies.
-  Run `cabal run site -- build` in that shell to generate `_site/`.
+  Run `cabal run site -- build` to generate `_preview/` or
+  `cabal run site -- --production build` to generate `_site/`.
 
 [Nix]: https://nixos.org/download/
 
