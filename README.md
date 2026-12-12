@@ -8,21 +8,14 @@ This is the source of the [kir.elagin.me](https://kir.elagin.me/) website.
 
 ## Usage
 
-### Development build
+Install [Nix] with flakes enabled.
 
-* Install [Stack]
-* Run `stack build` to compile the generator
-* Run `stack exec -- site build` to generate the website
-* The output will be in `_site/` or use `stack exec -- site watch`
+* `nix build` generates the website in `result/` and checks internal links.
+* `nix run . -- watch` serves a local preview and rebuilds it as you edit `pages/`.
+* `nix develop` provides GHC, Cabal, and the generator’s dependencies.
+  Run `cabal run site -- build` in that shell to generate `_site/`.
 
-### Release build
-
-* Install [Nix]
-* Compile the generator: `nix build` (the output will be in `result/`)
-* Generate the website: `nix run . -- build` (into `_site/`)
-
-[Stack]: https://www.haskellstack.org
-[Nix]: https://nixos.org/guides/install-nix.html
+[Nix]: https://nixos.org/download/
 
 
 ## Colophon
