@@ -76,6 +76,7 @@ h1, h2, h3 {
     font-family: 'Share';
     font-weight: normal;
     letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
 }
 
 h1 {
