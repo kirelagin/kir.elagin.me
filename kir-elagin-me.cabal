@@ -45,5 +45,6 @@ executable site
     , filepath
     , hakyll
     , mtl
+    , text
     , yaml
   default-language: Haskell2010
