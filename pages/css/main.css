@@ -297,6 +297,7 @@ footer#source .fa-gitlab::before {
     }
 
     a[href]:after {
+        overflow-wrap: anywhere;
         content: " (" attr(href) ")";
     }
 
@@ -307,6 +308,12 @@ footer#source .fa-gitlab::before {
     a[href^="#"]:after,
     a[href^="javascript:"]:after {
         content: "";
+    }
+
+    pre.sourceCode {
+        overflow: visible;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
     }
 
     pre,
