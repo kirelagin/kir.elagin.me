@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Kirill Elagin <https://kir.elagin.me/>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Build and preview
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - run: nix flake check --no-update-lock-file
+
+      - name: Prepare both sites
+        if: &publish github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          nix build --no-update-lock-file .#production
+          cp -rL result _site
+          nix build --no-update-lock-file .#preview
+          cp -rL result _preview
+
+      - uses: actions/upload-artifact@v7
+        if: *publish
+        with:
+          name: production
+          path: _site/
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-pages-artifact@v5
+        if: *publish
+        with:
+          path: _preview
+
+  preview:
+    needs: build
+    if: *publish
+    runs-on: ubuntu-slim
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
