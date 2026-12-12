@@ -19,6 +19,7 @@ executable site
     -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
     -Wpartial-fields -Wmissing-home-modules -Widentities -Wredundant-constraints
     -Wcpp-undef
+    -threaded
   build-depends:
     , aeson
     , base < 5
