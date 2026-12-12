@@ -5,9 +5,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 import Control.Applicative (empty)
+import Data.Aeson.Text (encodeToLazyText)
 import Data.Aeson ((.:), (.:?), FromJSON (parseJSON), withObject)
 import Data.Maybe (fromMaybe)
 import Hakyll
+import Data.Text.Lazy qualified as Text
 
 import Edu qualified
 import Util (noExt, pageCompiler, pageBackHome, loadYaml)
@@ -95,6 +97,9 @@ profilesContext = listField "profiles" profileContext (sequenceA <$> loadYaml "d
     profileContext = mconcat
       [ field "title" (return . title . itemBody)
       , field "url" (return . url . itemBody)
+      , field "jsonUrl" (pure . jsonUrl . itemBody)
       , field "icon" (maybe empty return . icon . itemBody)
       , boolField "important" (important . itemBody)
       ] <> missingField
+
+    jsonUrl = Text.unpack . encodeToLazyText . url
