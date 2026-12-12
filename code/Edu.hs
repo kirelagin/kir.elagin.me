@@ -22,9 +22,9 @@ rules = do
       route $ gsubRoute "_courses/" (const "")
       compile copyFileCompiler
 
-    match "edu/index.md" $ do
-      route (setExtension "html")
-      compile $ pandocCompiler
+    match "edu/index.html" $ do
+      route idRoute
+      compile $ getResourceBody
             >>= indexCompiler
             >>= pageCompiler pageBackHome
 
