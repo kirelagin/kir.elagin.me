@@ -7,14 +7,14 @@
 module Util ( noExt
             , pageCompiler
             , pageBack, pageBackHome
-            , yamlCompiler
+            , loadYaml
             ) where
 
 import Control.Monad.Except (throwError)
 import Data.ByteString.Lazy (toStrict)
 import Data.Yaml qualified as Yaml
-import Hakyll.Core.Compiler (Compiler, getResourceLBS)
-import Hakyll.Core.Identifier (toFilePath)
+import Hakyll.Core.Compiler (Compiler, load)
+import Hakyll.Core.Identifier (Identifier, toFilePath)
 import Hakyll.Core.Item (Item, withItemBody)
 import Hakyll.Core.Routes (Routes, customRoute)
 import Hakyll.Web.Html.RelativizeUrls (relativizeUrls)
@@ -36,13 +36,13 @@ noExt = customRoute $ fixPath . toFilePath
 
 -----
 
-yamlCompiler :: Yaml.FromJSON a => Compiler (Item a)
-yamlCompiler = getResourceLBS >>= withItemBody decodeYaml
+loadYaml :: Yaml.FromJSON a => Identifier -> Compiler (Item a)
+loadYaml ident = load ident >>= withItemBody decodeYaml
   where
     decodeYaml lbs =
       case Yaml.decodeEither' (toStrict lbs) of
         Right res -> pure res
-        Left parseExc -> throwError [Yaml.prettyPrintParseException parseExc]
+        Left parseExc -> throwError [toFilePath ident ++ ": " ++ Yaml.prettyPrintParseException parseExc]
 
 -----
 

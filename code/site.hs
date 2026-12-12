@@ -6,13 +6,11 @@
 
 import Control.Applicative (empty)
 import Data.Aeson ((.:), (.:?), FromJSON (parseJSON), withObject)
-import Data.Binary (Binary)
 import Data.Maybe (fromMaybe)
-import GHC.Generics (Generic)
 import Hakyll
 
 import Edu qualified
-import Util (noExt, pageCompiler, pageBackHome, yamlCompiler)
+import Util (noExt, pageCompiler, pageBackHome, loadYaml)
 
 conf :: Configuration
 conf = defaultConfiguration
@@ -32,7 +30,7 @@ main = hakyllWith conf $ do
 
     match "templates/**" $ compile templateCompiler
 
-    match "data/profiles.yaml" $ compile (yamlCompiler @[Profile])
+    match "data/profiles.yaml" $ compile getResourceLBS
 
 
     ----
@@ -82,11 +80,6 @@ data Profile = Profile
   , important :: Bool
   , icon :: Maybe String
   }
-  deriving stock Generic
-  deriving anyclass Binary
-
-instance Writable [Profile] where
-  write _ _ = pure ()
 
 instance FromJSON Profile where
   parseJSON = withObject "Profile" $ \v -> Profile
@@ -96,7 +89,7 @@ instance FromJSON Profile where
     <*> v .:? "icon"
 
 profilesContext :: Context a
-profilesContext = listField "profiles" profileContext (sequenceA <$> load "data/profiles.yaml")
+profilesContext = listField "profiles" profileContext (sequenceA <$> loadYaml "data/profiles.yaml")
   where
     profileContext :: Context Profile
     profileContext = mconcat
