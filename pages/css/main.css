@@ -132,6 +132,9 @@ pre.sourceCode {
     font-size: 14px;
     overflow: auto;
 }
+pre.sourceCode a::after {
+    content: none;
+}
 
 
 .container {
