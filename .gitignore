@@ -5,5 +5,7 @@
 /_site/
 /.cache/
 /.stack-work/
+/dist-newstyle/
+/result
 /.firebase/
 /.firebaserc
